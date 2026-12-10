@@ -233,6 +233,24 @@ import {
 } from '@redbase/sdk'
 ```
 
+## Releasing
+
+`@redbase/sdk` is published to npm with [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) (OIDC). There is no `NPM_TOKEN`.
+
+1. Bump `version` in `package.json` and update `CHANGELOG.md`.
+2. Merge to `main`, then create a GitHub tag and [release](https://github.com/wender/redbase-sdk/releases) for that version (`0.2.3` or `v0.2.3`).
+3. The [publish.yml](.github/workflows/publish.yml) workflow runs on **Release published** (or **Run workflow**) and publishes the package.
+
+The trusted publisher must be registered on npmjs.com before the first CI publish:
+
+**[@redbase/sdk](https://www.npmjs.com/package/@redbase/sdk) → Settings → Trusted Publisher → GitHub Actions**
+
+| Field | Value |
+| --- | --- |
+| Owner | `wender` |
+| Repository | `redbase-sdk` |
+| Workflow | `publish.yml` |
+
 ## Links
 
 - [RedBase](https://redbase.dev)
